@@ -16,7 +16,8 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping(path = "/api/v1/categories")
-@RequiredArgsConstructor
+@RequiredArgsConstructor // it will create the constructor for the any instance variablle that we define as "final" . 
+
 public class CategoryController {
 
     private final CategoryService categoryService;
@@ -26,18 +27,18 @@ public class CategoryController {
     public ResponseEntity<List<CategoryDto>> listCategories() {
         List<CategoryDto> categories = categoryService.listCategories()
                 .stream().map(categoryMapper::toDto)
-                .toList();
+                .toList(); // since Category service impl method ->listCategories() return List<Category> but, we need List<CtageoryDto> sor sent responce vai API we have used mapper .  
 
-        return ResponseEntity.ok(categories);
+        return ResponseEntity.ok(categories); // we cannot directly return List<CatehoyDto> so, we have map it to ResponseEntitiy to handle API response
     }
 
     @PostMapping
     public ResponseEntity<CategoryDto> createCategory(
-            @Valid @RequestBody CreateCategoryRequest createCategoryRequest) {
+            @Valid @RequestBody CreateCategoryRequest createCategoryRequest) { // (optinoal) we have created a specific dto :- CreateCategoryRequest, but, we could have used CategoryDto to add additional contraints ont category name for new category . 
         Category categoryToCreate = categoryMapper.toEntity(createCategoryRequest);
         Category savedCategory = categoryService.createCategory(categoryToCreate);
         return new ResponseEntity<>(
-                categoryMapper.toDto(savedCategory),
+                categoryMapper.toDto(savedCategory), // bec. data is always sent to API via DTO not entity . 
                 HttpStatus.CREATED
         );
     }

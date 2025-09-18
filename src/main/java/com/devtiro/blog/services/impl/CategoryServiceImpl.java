@@ -12,21 +12,24 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-@Service
+@Service // its object will be directly made available or injected to be used by the controller
 @RequiredArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
 
-    private final CategoryRepository categoryRepository;
+    private final CategoryRepository categoryRepository; // the constructor will automatically be created for all "final" methods or variables as it is declared as @RequiredArgsConstructor
 
     @Override
     public List<Category> listCategories() {
-        return categoryRepository.findAllWithPostCount();
+        return categoryRepository.findAllWithPostCount(); // we could have used findAll() default method, but, since we have delcared "postCount" variable in DTO of category we now have to use custom query as mentions in Category Repository . 
+        // thats why we have used the category repo object . 
     }
 
     @Override
-    @Transactional
+    @Transactional // we are making multiple database calls for this method and all should happen in single transaction . 
     public Category createCategory(Category category) {
         String categoryName = category.getName();
+
+        // we have implemented "existsByNameIgnoreCase" vaiable in category repository.
         if(categoryRepository.existsByNameIgnoreCase(categoryName)) {
             throw new IllegalArgumentException("Category already exists with name: " + categoryName);
         }

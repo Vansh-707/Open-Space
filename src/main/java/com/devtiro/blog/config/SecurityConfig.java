@@ -30,12 +30,12 @@ public class SecurityConfig {
     public UserDetailsService userDetailsService(UserRepository userRepository) {
         BlogUserDetailsService blogUserDetailsService = new BlogUserDetailsService(userRepository);
 
-        String email = "user@test.com";
+        String email = "user@test.com"; // default user email
         userRepository.findByEmail(email).orElseGet(() -> {
             User newUser = User.builder()
-                    .name("Test User")
+                    .name("Test User") // default user name
                     .email(email)
-                    .password(passwordEncoder().encode("password"))
+                    .password(passwordEncoder().encode("password")) // default user passowrd
                     .build();
             return userRepository.save(newUser);
         });
@@ -47,14 +47,14 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             JwtAuthenticationFilter jwtAuthenticationFilter) throws Exception {
-        http
-                .authorizeHttpRequests(auth -> auth
+        
+                http.authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/posts/drafts").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/posts/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/posts/drafts").authenticated() // posts/drapft requests will be requiring authentication . 
+                        .requestMatchers(HttpMethod.GET, "/api/v1/posts/**").permitAll() // ** -> ant expression, permitAll() -> any calls to post api will be permited
                         .requestMatchers(HttpMethod.GET, "/api/v1/categories/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/tags/**").permitAll()
-                        .anyRequest().authenticated()
+                        .anyRequest().authenticated() // amythin else require authentication . 
                 )
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session ->
@@ -66,7 +66,7 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder(); // this encoder is used to encode our password (by default it used B-gript) . 
     }
 
     @Bean

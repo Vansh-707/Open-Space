@@ -10,9 +10,10 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestController;
 
+// to manage login errors
 @RestController
 @ControllerAdvice
-@Slf4j
+@Slf4j 
 public class ErrorController {
 
     @ExceptionHandler(Exception.class)
@@ -58,6 +59,6 @@ public class ErrorController {
                 .status(HttpStatus.NOT_FOUND.value())
                 .message(ex.getMessage())
                 .build();
-        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
+        return new ResponseEntity<>(error, HttpStatus.NOT_FOUND); //  we have used ApiErrorResponse dto . 
     }
 }

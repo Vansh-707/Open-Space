@@ -26,21 +26,22 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     private final UserDetailsService userDetailsService;
 
     @Value("${jwt.secret}")
-    private String secretKey;
+    private String secretKey; // the secret key for jwt token . 
 
     private final Long jwtExpiryMs = 86400000L;
 
     @Override
     public UserDetails authenticate(String email, String password) {
         authenticationManager.authenticate(
-                new UsernamePasswordAuthenticationToken(email, password)
+                new UsernamePasswordAuthenticationToken(email, password) // for Username  and Password Authentication Token
         );
         return userDetailsService.loadUserByUsername(email);
     }
 
+    // token creation method :- 
     @Override
     public String generateToken(UserDetails userDetails) {
-        Map<String, Object> claims = new HashMap<>();
+        Map<String, Object> claims = new HashMap<>(); // the tokens contains claims . 
         return Jwts.builder()
                 .setClaims(claims)
                 .setSubject(userDetails.getUsername())

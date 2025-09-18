@@ -16,6 +16,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @Builder
+
 public class User {
 
     @Id
@@ -31,14 +32,16 @@ public class User {
     @Column(nullable = false)
     private String name;
 
-    @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Post> posts = new ArrayList<>();
+    // user - post mapping in database . 
+    @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true) // (cascadeType, orpahnRemoval) :- when user is deleted all posts are deleted . 
+    private List<Post> posts = new ArrayList<>(); // mappedBy :- the name of instance varianl named "author" in the post entity to refer to . 
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
     @Override
-    public boolean equals(Object o) {
+    public boolean equals(Object o) { // equals and hashcode are created explicity bacause we want to use mastruct and jpa entity together . 
+
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         User user = (User) o;

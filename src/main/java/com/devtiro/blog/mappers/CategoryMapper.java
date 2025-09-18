@@ -12,16 +12,16 @@ import org.mapstruct.ReportingPolicy;
 
 import java.util.List;
 
-@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE) // unmappedTargetPolicy :- if we cannot map the properties to target then just ignore those and not throw exception . 
 public interface CategoryMapper {
 
-    @Mapping(target = "postCount", source="posts", qualifiedByName = "calculatePostCount")
-    CategoryDto toDto(Category category);
+    @Mapping(target = "postCount", source="posts", qualifiedByName = "calculatePostCount") // since category enetity does not have postCount fature but dto has, so, we will have to manaully calcuate the paost count while cinverting it to dto . 
+    CategoryDto toDto(Category category); // convert entity to dto (to sent data to url or api request) . 
 
-    Category toEntity(CreateCategoryRequest createCategoryRequest);
+    Category toEntity(CreateCategoryRequest createCategoryRequest); // convert dto ( CreateCategoryRequest) to entity (to extract data from API request) . 
 
     @Named("calculatePostCount")
-    default long calculatePostCount(List<Post> posts) {
+    default long calculatePostCount(List<Post> posts) { // method to calculate post count . 
         if(null == posts) {
             return 0;
         }

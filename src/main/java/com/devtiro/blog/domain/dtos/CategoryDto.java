@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 
-@Data
+@Data // it will generate most of the boilder plate code needed for this class . 
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor

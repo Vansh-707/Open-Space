@@ -7,6 +7,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 
+// it is used by spring boot to look for users from the database . 
+
 @RequiredArgsConstructor
 public class BlogUserDetailsService implements UserDetailsService {
 

@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+// to categorize the posts based on category 
+
 @Entity
 @Table(name = "categories")
 @NoArgsConstructor
@@ -24,8 +26,10 @@ public class Category {
     @Column(nullable = false, unique = true)
     private String name;
 
-    @OneToMany(mappedBy = "category")
-    private List<Post> posts = new ArrayList<>();
+    @OneToMany(mappedBy = "category") // the varible "category" of post entity class will be referred . No cascade is uused bec. deleting category will not delete posts, and, both are independent
+    private List<Post> posts = new ArrayList<>(); // one category can have multiple posts
+
+    // List is used to avoid ull pointer exception
 
     @Override
     public boolean equals(Object o) {

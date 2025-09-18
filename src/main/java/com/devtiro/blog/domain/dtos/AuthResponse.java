@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class AuthResponse {
-    private String token;
-    private long expiresIn;
+    private String token; // the jwt token created when login is instantiated as string . 
+    private long expiresIn; // the time in which the token expires . 
 }

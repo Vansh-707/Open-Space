@@ -21,36 +21,20 @@ public class Post {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+    private UUID id; // post id
 
     @Column(nullable = false)
-    private String title;
+    private String title; // post title
 
     @Column(nullable = false, columnDefinition = "TEXT")
-    private String content;
+    private String content; // content of post -> columnDefinition = TEXT means we can accomodate for varies length text . 
 
     @Column(nullable = false)
-    @Enumerated(EnumType.STRING)
-    private PostStatus status;
+    @Enumerated(EnumType.STRING) // to specify enum type as string . 
+    private PostStatus status; // current status of post -> PostStatus Enum class . 
 
     @Column(nullable = false)
-    private Integer readingTime;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "author_id", nullable = false)
-    private User author;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id", nullable = false)
-    private Category category;
-
-    @ManyToMany
-    @JoinTable(
-            name = "post_tags",
-            joinColumns = @JoinColumn(name="post_id"),
-            inverseJoinColumns = @JoinColumn(name = "tag_id")
-    )
-    private Set<Tag> tags = new HashSet<>();
+    private Integer readingTime; // reading time in mins before we save post
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
@@ -82,4 +66,26 @@ public class Post {
     protected void onUpdate() {
         this.updatedAt = LocalDateTime.now();
     }
+
+    // user - post relationship in database
+
+    @ManyToOne(fetch = FetchType.LAZY) // Many post can have single user . 
+    @JoinColumn(name = "author_id", nullable = false) // fetch data from user table column name = "author_id" . 
+    private User author; // User who created post
+
+    // category - post relationship in database
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id", nullable = false) // fetch data from category table using its column :- "category_id" . 
+    private Category category; // Ctaegory under which post lies
+
+    @ManyToMany
+    @JoinTable(
+            name = "post_tags",
+            joinColumns = @JoinColumn(name="post_id"),
+            inverseJoinColumns = @JoinColumn(name = "tag_id")
+    ) // name :- the name of the final jooined table
+    private Set<Tag> tags = new HashSet<>();
+
+
 }

@@ -10,6 +10,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class LoginRequest {
-    private String email;
+    private String email; // login credentials which creates the jwt token whihc is sent for validation
     private String password;
 }
